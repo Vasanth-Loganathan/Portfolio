@@ -101,8 +101,17 @@ export async function POST(req: NextRequest) {
   const safeEmail = escapeHtml(email);
   const safeMessage = escapeHtml(message).replace(/\r?\n/g, '<br/>');
 
-  // Send via Resend
-  const resend = new Resend(process.env.RESEND_API_KEY);
+  // Send via Resend. Without a key the Resend constructor throws, which would
+  // surface as a bare 500 the form can't explain — fail clearly instead.
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    console.error('Contact form: RESEND_API_KEY is not set (add it to .env.local or Vercel env vars).');
+    return NextResponse.json(
+      { error: 'The email service is not configured right now' },
+      { status: 503 }
+    );
+  }
+  const resend = new Resend(apiKey);
 
   try {
     const { error: sendError } = await resend.emails.send({
