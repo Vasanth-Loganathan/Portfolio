@@ -1,4 +1,4 @@
-# 🚀 Personal Portfolio — Vasanth Logu
+# Vasanth Loganathan — Portfolio
 
 > Software Engineer · incoming Analyst at BNY · Full stack · ML · Cloud
 
@@ -12,13 +12,13 @@ Live site → **[vasanthlogu.vercel.app](https://vasanthlogu.vercel.app)**
 
 ---
 
-## 📸 Preview
+## Preview
 
 ![Portfolio Preview](./public/preview.png)
 
 ---
 
-## ✨ Features
+## Features
 
 - **Cloud-console design** — the portfolio is laid out like an ops dashboard: KPI tiles, a services table, an activity log
 - **Services** — every project as a "service" with status (live / source), key metric, and a detail panel showing its pipeline, stats and stack
@@ -33,7 +33,7 @@ Live site → **[vasanthlogu.vercel.app](https://vasanthlogu.vercel.app)**
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Layer | Technology |
 |---|---|
@@ -49,7 +49,7 @@ Live site → **[vasanthlogu.vercel.app](https://vasanthlogu.vercel.app)**
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 ├── app/
@@ -78,7 +78,7 @@ Live site → **[vasanthlogu.vercel.app](https://vasanthlogu.vercel.app)**
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 Prerequisites: Node.js 20.9+, pnpm (`npm i -g pnpm`), and a free [Resend](https://resend.com) account for the contact form.
 
@@ -97,7 +97,7 @@ Other scripts: `pnpm build`, `pnpm start`, `pnpm lint`.
 
 ---
 
-## 📧 Contact Form Setup
+## Contact Form Setup
 
 1. Sign up at [resend.com](https://resend.com) and create an API key.
 2. Put it in `.env.local` as `RESEND_API_KEY` for local development.
@@ -106,13 +106,13 @@ Other scripts: `pnpm build`, `pnpm start`, `pnpm lint`.
 
 ---
 
-## 🌍 Deployment
+## Deployment
 
 Deployed on **Vercel** — every push to `main` deploys automatically. Remember to set `RESEND_API_KEY` in the Vercel project's environment variables.
 
 ---
 
-## 🎨 Where to Change Things
+## Where to Change Things
 
 | What | Where |
 |---|---|
@@ -129,6 +129,4 @@ Deployed on **Vercel** — every push to `main` deploys automatically. Remember 
 
 ---
 
-<p align="center">
-  Built with ❤️ by <a href="https://vasanthlogu.vercel.app">Vasanth Logu</a>
-</p>
+Built by [Vasanth Loganathan](https://vasanthlogu.vercel.app).

@@ -23,7 +23,7 @@ const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: site.name,
-  alternateName: site.legalName,
+  alternateName: site.alternateName,
   url: site.url,
   jobTitle: site.jobTitle,
   description: site.description,
@@ -40,8 +40,8 @@ export const metadata: Metadata = {
   title: site.title,
   description: site.description,
   applicationName: `${site.name} — Portfolio`,
-  authors: [{ name: site.legalName, url: site.url }],
-  creator: site.legalName,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
   keywords: [...site.keywords],
   alternates: { canonical: '/' },
   robots: { index: true, follow: true },
@@ -69,9 +69,7 @@ export const metadata: Metadata = {
     description: site.description,
     images: [site.previewImage.url],
   },
-  icons: {
-    icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🧑‍💻</text></svg>',
-  },
+  // Tab icon: app/icon.svg (VL monogram), picked up by Next automatically
 }
 
 export default function RootLayout({

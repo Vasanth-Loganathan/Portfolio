@@ -12,7 +12,7 @@ export default function TopBar() {
           <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-accent text-xs font-bold text-accent-foreground">
             VL
           </span>
-          <span className="truncate">vasanth-logu</span>
+          <span className="truncate">vasanth-loganathan</span>
           <span className="hidden rounded border border-border px-1.5 py-0.5 text-[10px] uppercase tracking-wider text-muted-foreground md:inline">
             prod
           </span>

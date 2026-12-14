@@ -6,7 +6,7 @@
 /* ─── Profile ─────────────────────────────────────────────────────────── */
 
 export const profile = {
-  name: 'Vasanth Logu',
+  name: 'Vasanth Loganathan',
   role: 'Software Engineer',
   focus: 'Full stack · ML · Cloud · Observability',
   tagline:
@@ -46,7 +46,7 @@ export const experience: Role[] = [
     id: 'bny',
     org: 'BNY Mellon Technology Pvt Ltd',
     title: 'Software Development Engineer Intern',
-    when: '2026',
+    when: 'May 2026 – Jun 2026',
     kind: 'work',
     status: { label: 'completed', tone: 'muted' },
     highlight: 'Received a full-time Analyst offer',
@@ -357,8 +357,8 @@ export const activity: { when: string; level: LogLevel; msg: string }[] = [
   { when: '2023', level: 'INFO', msg: 'enrolled — B.Tech Information Technology, PSG College of Technology' },
   { when: '2025-12', level: 'DEPLOY', msg: 'started — Software Intern, Cogensoft System' },
   { when: '2026-04', level: 'SHIP', msg: 'conversational AWS provisioning agent' },
-  { when: '2026', level: 'DEPLOY', msg: 'started — SDE Intern, BNY Mellon Technology' },
-  { when: '2026', level: 'SHIP', msg: 'AI observability platform · Java 25 / Spring Boot 4 migration · OpenTelemetry tracing' },
+  { when: '2026-05', level: 'DEPLOY', msg: 'started — SDE Intern, BNY Mellon Technology' },
+  { when: '2026-06', level: 'SHIP', msg: 'AI observability platform · Java 25 / Spring Boot 4 migration · OpenTelemetry tracing' },
   { when: '2026', level: 'OFFER', msg: 'received — Analyst, BNY' },
   { when: '2027', level: 'PENDING', msg: 'graduate — B.Tech IT' },
 ];

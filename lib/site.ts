@@ -5,11 +5,11 @@
 export const site = {
   /** Production URL — canonical links and previews always point here. */
   url: 'https://vasanthlogu.vercel.app',
-  name: 'Vasanth Logu',
-  /** Full name, so searches for either name find the site. */
-  legalName: 'Vasanth Loganathan',
+  name: 'Vasanth Loganathan',
+  /** Short name used before — kept so searches for it still find the site. */
+  alternateName: 'Vasanth Logu',
   jobTitle: 'Software Engineer',
-  title: 'Vasanth Logu — Software Engineer',
+  title: 'Vasanth Loganathan — Software Engineer',
   description:
     'Software engineer and incoming Analyst at BNY. AI observability and Spring modernization at BNY, plus full-stack, ML and cloud projects. B.Tech IT, PSG Tech.',
   /** Link-preview image (public/preview.png) and its real size. */
@@ -21,8 +21,8 @@ export const site = {
     'https://x.com/vasanth_5556',
   ],
   keywords: [
-    'Vasanth Logu',
     'Vasanth Loganathan',
+    'Vasanth Logu',
     'portfolio',
     'software engineer',
     'full stack developer',
