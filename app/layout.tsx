@@ -1,10 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
-import CustomCursor from '@/components/custom-cursor'
-import ScrollProgress from '@/components/scroll-progress'
 import ScrollRestorer from '@/components/scroll-restorer'
-import DoodleBackground from '@/components/doodle-background'
 import { ThemeProvider } from '@/components/theme-provider'
 import { site } from '@/lib/site'
 import './globals.css'
@@ -15,8 +12,8 @@ const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono'
 // Browser UI colour (mobile address bar) — matches the page background
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#0a0a0f' },
+    { media: '(prefers-color-scheme: light)', color: '#f6f7f9' },
+    { media: '(prefers-color-scheme: dark)', color: '#0c0d10' },
   ],
 }
 
@@ -28,14 +25,13 @@ const personJsonLd = {
   name: site.name,
   alternateName: site.legalName,
   url: site.url,
-  image: `${site.url}${site.photo}`,
   jobTitle: site.jobTitle,
   description: site.description,
   affiliation: {
     '@type': 'CollegeOrUniversity',
     name: 'PSG College of Technology',
   },
-  knowsAbout: ['Full Stack Development', 'Machine Learning', 'Cloud Computing', 'AWS'],
+  knowsAbout: ['Full Stack Development', 'Machine Learning', 'Cloud Computing', 'Observability', 'Java', 'Spring Boot', 'AWS'],
   sameAs: site.socials,
 }
 
@@ -99,21 +95,11 @@ export default function RootLayout({
             __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c'),
           }}
         />
-        {/* Saved choice ('theme' in localStorage) wins, else the OS setting */}
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          {/* Subtle background doodles — z:0 */}
-          <DoodleBackground />
-
-          {/* Crosshair cursor — z:9999 */}
-          <CustomCursor />
-
-          {/* All page content */}
-          <div className="relative" style={{ zIndex: 3 }}>
-            <ScrollRestorer />
-            <ScrollProgress />
-            {children}
-            {process.env.NODE_ENV === 'production' && <Analytics />}
-          </div>
+        {/* Dark console by default; a saved choice ('theme' in localStorage) wins */}
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
+          <ScrollRestorer />
+          {children}
+          {process.env.NODE_ENV === 'production' && <Analytics />}
         </ThemeProvider>
       </body>
     </html>

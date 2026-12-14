@@ -1,93 +1,45 @@
-'use client';
-
 import { Github, Linkedin, Mail, Twitter } from 'lucide-react';
-import ChatContactForm from './chat-contact-form';
+import { profile } from '@/lib/portfolio';
+import ContactForm from './contact-form';
+import { Panel } from './panel';
+
+const links = [
+  { href: `mailto:${profile.email}`, label: 'Email', sub: profile.email, icon: Mail },
+  { href: profile.linkedin, label: 'LinkedIn', sub: 'in/vasanthloganathan', icon: Linkedin },
+  { href: profile.github, label: 'GitHub', sub: 'Vasanth-Loganathan', icon: Github },
+  { href: profile.twitter, label: 'X / Twitter', sub: profile.twitterHandle, icon: Twitter },
+];
 
 export default function Contact() {
-  const socials = [
-    {
-      name: 'GitHub',
-      icon: Github,
-      href: 'https://github.com/Vasanth-Loganathan',
-      color: 'hover:text-accent',
-    },
-    {
-      name: 'LinkedIn',
-      icon: Linkedin,
-      href: 'https://linkedin.com/in/vasanthloganathan/',
-      color: 'hover:text-accent',
-    },
-    {
-      name: 'Email',
-      icon: Mail,
-      href: 'mailto:vasanthloganathan5657@gmail.com',
-      color: 'hover:text-accent',
-    },
-    {
-      name: 'Twitter',
-      icon: Twitter,
-      href: 'https://x.com/vasanth_5556',
-      color: 'hover:text-accent',
-    },
-  ];
-
   return (
-    <section
-      id="contact"
-      className="py-20 px-6 bg-background/50"
-    >
-      <div className="max-w-4xl mx-auto">
-        <h2 className="text-4xl font-bold mb-4">Let&apos;s Build Something Together</h2>
-        <div className="w-16 h-1 bg-accent mb-12"></div>
-
-        <p className="text-lg text-muted-foreground mb-12 max-w-2xl">
-          Whether you have a project in mind or just want to connect, I&apos;d love to hear from you. Drop me a message and let&apos;s explore what we can create together.
+    <Panel id="contact" title="Open a request" right={<span className="font-mono text-[11px] text-ok">POST /contact</span>}>
+      <div className="space-y-5 p-4 md:p-5">
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          Hiring, collaborating, or curious about one of the services? Send a message and I&apos;ll reply by
+          email.
         </p>
 
-        <div className="grid md:grid-cols-3 gap-12">
-          {/* Chat Contact Form */}
-          <div className="md:col-span-2">
-            <ChatContactForm />
-          </div>
+        <ContactForm />
 
-          {/* Social Links */}
-          <div className="space-y-8">
-            <div>
-              <p className="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-6">
-                Connect
-              </p>
-              <div className="space-y-4">
-                {socials.map((social) => {
-                  const Icon = social.icon;
-                  return (
-                    <a
-                      key={social.name}
-                      href={social.href}
-                      className={`flex items-center gap-3 text-muted-foreground transition-colors ${social.color}`}
-                      aria-label={social.name}
-                    >
-                      <Icon className="w-5 h-5" />
-                      <span className="text-sm">{social.name}</span>
-                    </a>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div>
-              <p className="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-4">
-                Email
-              </p>
+        <ul className="grid gap-2 sm:grid-cols-2">
+          {links.map(({ href, label, sub, icon: Icon }) => (
+            <li key={label}>
               <a
-                href="mailto:vasanthloganathan5657@gmail.com"
-                className="text-accent hover:text-accent/80 transition-colors break-all font-medium"
+                href={href}
+                target={href.startsWith('http') ? '_blank' : undefined}
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 rounded-md border border-border px-3 py-2.5 transition-colors hover:border-muted-foreground hover:bg-muted"
               >
-                vasanthloganathan5657@gmail.com
+                <Icon className="h-4 w-4 shrink-0 text-muted-foreground" />
+                <span className="min-w-0">
+                  <span className="block text-sm">{label}</span>
+                  <span className="block truncate font-mono text-[11px] text-dim">{sub}</span>
+                </span>
               </a>
-            </div>
-          </div>
-        </div>
+            </li>
+          ))}
+        </ul>
       </div>
-    </section>
+    </Panel>
   );
 }

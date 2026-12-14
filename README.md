@@ -1,6 +1,6 @@
 # 🚀 Personal Portfolio — Vasanth Logu
 
-> IT Undergraduate · Full Stack Developer · ML Engineer
+> Software Engineer · incoming Analyst at BNY · Full stack · ML · Cloud
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react)](https://react.dev/)
@@ -20,15 +20,16 @@ Live site → **[vasanthlogu.vercel.app](https://vasanthlogu.vercel.app)**
 
 ## ✨ Features
 
-- **Dark / light mode** — follows your OS setting, remembers your choice, no flash on load
-- **Chat-style contact form** — conversational UI that emails me through the Resend API
+- **Cloud-console design** — the portfolio is laid out like an ops dashboard: KPI tiles, a services table, an activity log
+- **Services** — every project as a "service" with status (live / source), key metric, and a detail panel showing its pipeline, stats and stack
+- **Experience** — internships with impact bullets (BNY, Cogensoft) and education
+- **Repositories** — every other public GitHub repo, fetched from the GitHub API and refreshed daily
+- **Stack** — grouped tools with brand icons; select one to trace where it was actually used (internships, projects, repos)
+- **Contact form** — name, email, message; delivered to my inbox through the Resend API
 - **⌘K / Ctrl+K command palette** — jump to sections, open the resume, switch theme, open socials
-- **Filterable project grid** with 3D tilt cards and a detail modal for each project
-- **Animated skill bars**, terminal-style about section and a text-scramble hero
-- **Resume** — view in the browser or download with a proper filename
-- **Developer doodle background**, custom crosshair cursor and a scroll progress bar
-- **Accessible extras** — keyboard-navigable modal and palette, `prefers-reduced-motion` respected
-- **Fully responsive** — mobile, tablet, desktop
+- **Dark (default) and light themes** — remembered between visits, no flash on load
+- **SEO** — Open Graph / Twitter cards, sitemap, robots.txt, Person structured data
+- **Responsive and accessible** — section tabs on mobile, keyboard-friendly, `prefers-reduced-motion` respected
 
 ---
 
@@ -55,26 +56,24 @@ Live site → **[vasanthlogu.vercel.app](https://vasanthlogu.vercel.app)**
 │   ├── api/
 │   │   ├── contact/route.ts        # Contact form → Resend email
 │   │   └── resume/route.ts         # Resume download with a proper filename
-│   ├── globals.css                 # Theme colours (light + dark) and base styles
-│   ├── layout.tsx                  # Fonts, theme provider, background, cursor
-│   └── page.tsx                    # Section order
+│   ├── globals.css                 # Console theme (light + dark tokens) and motion
+│   ├── layout.tsx                  # Fonts, theme provider, SEO metadata
+│   ├── page.tsx                    # Page layout: top bar, sidebar, sections
+│   ├── robots.ts · sitemap.ts
 ├── components/
-│   ├── hero.tsx · about.tsx · skills.tsx · currently-section.tsx
-│   ├── projects.tsx                # ← project data lives here
-│   ├── experience.tsx              # ← education / work data lives here
-│   ├── contact.tsx · footer.tsx · navbar.tsx
-│   ├── chat-contact-form.tsx       # Conversational contact form
-│   ├── command-palette.tsx         # ⌘K palette
-│   ├── project-filter.tsx · project-modal.tsx · project-card-3d-tilt.tsx
-│   ├── animated-skill-bars.tsx · terminal-about.tsx · text-scramble.tsx
-│   ├── theme-provider.tsx · theme-toggle.tsx
-│   └── custom-cursor.tsx · doodle-background.tsx · scroll-progress.tsx
-│       · scroll-restorer.tsx · live-status-badge.tsx
-├── hooks/useScrollAnimation.ts     # Intersection Observer reveal-on-scroll
+│   ├── top-bar.tsx · side-nav.tsx  # Header (status, ⌘K, theme) and section navigation
+│   ├── overview.tsx                # Name, role, resume buttons, KPI tiles
+│   ├── experience.tsx · services.tsx · repositories.tsx · stack.tsx · activity-log.tsx
+│   ├── contact.tsx · contact-form.tsx
+│   ├── command-palette.tsx · theme-toggle.tsx · theme-provider.tsx
+│   └── panel.tsx · footer.tsx · scroll-restorer.tsx
 ├── lib/
+│   ├── portfolio.ts                # ← ALL portfolio content lives here
+│   ├── github.ts                   # Fetches the repo list (daily revalidation)
+│   ├── site.ts                     # SEO facts (URL, title, description)
 │   ├── resume.ts                   # View / download resume helpers
 │   └── utils.ts                    # cn() class helper
-└── public/                         # photo.jpg, preview.png, resume.pdf
+└── public/                         # preview.png (link preview), resume.pdf
 ```
 
 ---
@@ -117,16 +116,16 @@ Deployed on **Vercel** — every push to `main` deploys automatically. Remember 
 
 | What | Where |
 |---|---|
-| Name, roles, tagline | `components/hero.tsx` |
-| Bio and stats | `components/about.tsx`, `components/terminal-about.tsx` |
-| Skills | `components/skills.tsx` |
-| "What I'm up to" cards | `components/currently-section.tsx` |
-| Projects | `components/projects.tsx` (filter buttons: `components/project-filter.tsx`) |
-| Education / work | `components/experience.tsx` |
-| Social links and email | `components/contact.tsx`, `components/command-palette.tsx` |
-| Resume | replace `public/resume.pdf` |
+| Name, role, tagline, status, social links | `lib/portfolio.ts` → `profile` |
+| KPI tiles | `lib/portfolio.ts` → `kpis` |
+| Experience / education | `lib/portfolio.ts` → `experience` |
+| Projects | `lib/portfolio.ts` → `services` |
+| Other repos (fallback copy + stack evidence) | `lib/portfolio.ts` → `repos` |
+| Skills | `lib/portfolio.ts` → `stack` (icons in `components/stack.tsx`) |
+| Activity log | `lib/portfolio.ts` → `activity` |
+| Page title, description, link preview | `lib/site.ts` (+ `public/preview.png`) |
 | Colours | CSS variables in `app/globals.css` |
-| Page title and description | `app/layout.tsx` |
+| Resume | replace `public/resume.pdf` |
 
 ---
 
