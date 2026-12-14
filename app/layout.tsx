@@ -45,6 +45,8 @@ export const metadata: Metadata = {
   keywords: [...site.keywords],
   alternates: { canonical: '/' },
   robots: { index: true, follow: true },
+  // Google Search Console ownership check — keep it, or Search Console access is lost
+  verification: { google: 'SWRXczcnNwE4HMFkr97ZjzyvcyK5ghy0NwMjs_kUyKI' },
   // Link previews (LinkedIn, WhatsApp, Slack, Discord, X…)
   openGraph: {
     type: 'profile',
