@@ -9,7 +9,9 @@ interface TextScrambleProps {
 }
 
 export default function TextScramble({ text, duration = 1200, onComplete }: TextScrambleProps) {
-  const [displayText, setDisplayText] = useState('');
+  // Start with the real text so the server-rendered HTML (what search engines
+  // and no-JS visitors see) contains it; the scramble runs after hydration.
+  const [displayText, setDisplayText] = useState(text);
   const [isScrambling, setIsScrambling] = useState(true);
 
   useEffect(() => {

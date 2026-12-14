@@ -26,7 +26,7 @@ export default function ProjectFilter({ projects, children }: ProjectFilterProps
     'All',
     'React',
     'Node.js',
-    'Fast API',
+    'FastAPI',
     'Java',
     'Python',
     'Spring Boot',

@@ -122,8 +122,11 @@ export default function Projects() {
                   }`}
               >
                 {filtered.map((project, index) => {
-                  const colorClass = CARD_COLORS[index % CARD_COLORS.length];
-                  const icon = CARD_ICONS[index % CARD_ICONS.length];
+                  // Keyed to the project (not its position in the filtered list)
+                  // so each card keeps its own colour and icon when filtering.
+                  const styleIndex = projects.findIndex((p) => p.id === project.id);
+                  const colorClass = CARD_COLORS[styleIndex % CARD_COLORS.length];
+                  const icon = CARD_ICONS[styleIndex % CARD_ICONS.length];
 
                   return (
                     <ProjectCard3DTilt key={project.id}>

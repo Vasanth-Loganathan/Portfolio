@@ -167,7 +167,7 @@ export default function ChatContactForm() {
         setError(msg);
         await pushBot(
           // UPDATE THIS — replace email with your actual address
-          `Hmm, something went wrong \u2014 ${msg}.\nWant to try again or email me directly at vasanthloganthan5657@gmail.com?`,
+          `Hmm, something went wrong \u2014 ${msg}.\nWant to try again or email me directly at vasanthloganathan5657@gmail.com?`,
           200
         );
       }
@@ -368,7 +368,7 @@ export default function ChatContactForm() {
               </button>
               {/* UPDATE THIS — replace email with your actual address */}
               <a
-                href="mailto:vasanthloganthan5657@gmail.com"
+                href="mailto:vasanthloganathan5657@gmail.com"
                 className="flex-1 py-2.5 rounded-xl bg-accent/10 border border-accent/30 text-accent hover:bg-accent/20 transition-colors text-sm font-medium text-center"
               >
                 Email Directly
@@ -380,6 +380,7 @@ export default function ChatContactForm() {
                 <textarea
                   ref={inputRef as React.RefObject<HTMLTextAreaElement>}
                   rows={3}
+                  maxLength={5000}
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
                   onKeyDown={handleKeyDown}
@@ -391,6 +392,7 @@ export default function ChatContactForm() {
                 <input
                   ref={inputRef as React.RefObject<HTMLInputElement>}
                   type={step === 2 ? 'email' : 'text'}
+                  maxLength={step === 2 ? 254 : 100}
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
                   onKeyDown={handleKeyDown}

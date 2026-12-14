@@ -162,10 +162,10 @@ export default function CommandPalette() {
     {
       id: 'email',
       label: 'Send Email',
-      description: 'vasanthloganthan5657@gmail.com',
+      description: 'vasanthloganathan5657@gmail.com',
       category: 'Social',
       icon: Mail,
-      action: () => { window.location.href = 'mailto:vasanthloganthan5657@gmail.com'; close(); },
+      action: () => { window.location.href = 'mailto:vasanthloganathan5657@gmail.com'; close(); },
     },
   ];
 

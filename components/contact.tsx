@@ -20,7 +20,7 @@ export default function Contact() {
     {
       name: 'Email',
       icon: Mail,
-      href: 'mailto:vasanthloganthan5657@gmail.com',
+      href: 'mailto:vasanthloganathan5657@gmail.com',
       color: 'hover:text-accent',
     },
     {
@@ -79,10 +79,10 @@ export default function Contact() {
                 Email
               </p>
               <a
-                href="mailto:vasanthloganthan5657@gmail.com"
+                href="mailto:vasanthloganathan5657@gmail.com"
                 className="text-accent hover:text-accent/80 transition-colors break-all font-medium"
               >
-                vasanthloganthan5657@gmail.com
+                vasanthloganathan5657@gmail.com
               </a>
             </div>
           </div>
