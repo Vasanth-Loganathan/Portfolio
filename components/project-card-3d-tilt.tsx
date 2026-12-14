@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 
 interface ProjectCardProps {
   children: React.ReactNode;
@@ -10,14 +10,9 @@ export default function ProjectCard3DTilt({ children }: ProjectCardProps) {
   const [transform, setTransform] = useState('perspective(800px) rotateX(0deg) rotateY(0deg)');
   const [glarePos, setGlarePos] = useState({ x: 0, y: 0 });
   const cardRef = useRef<HTMLDivElement>(null);
-  const [isTouchDevice, setIsTouchDevice] = useState(false);
-
-  useEffect(() => {
-    setIsTouchDevice(window.matchMedia('(pointer:coarse)').matches);
-  }, []);
-
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (isTouchDevice || !cardRef.current) return;
+    // Touch screens fire synthetic mouse events on tap — don't tilt there
+    if (!cardRef.current || window.matchMedia('(pointer: coarse)').matches) return;
 
     const rect = cardRef.current.getBoundingClientRect();
     const centerX = rect.width / 2;
@@ -49,20 +44,16 @@ export default function ProjectCard3DTilt({ children }: ProjectCardProps) {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className="relative transition-transform duration-300 h-full"
-      style={{
-        transform: isTouchDevice ? 'none' : transform,
-      }}
+      style={{ transform }}
     >
       {children}
-      {!isTouchDevice && (
-        <div
-          className="absolute inset-0 pointer-events-none opacity-0 transition-opacity duration-300 group-hover:opacity-30"
-          style={{
-            background: `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(255,255,255,0.3) 0%, transparent 50%)`,
-            borderRadius: 'inherit',
-          }}
-        />
-      )}
+      <div
+        className="absolute inset-0 pointer-events-none opacity-0 transition-opacity duration-300 group-hover:opacity-30"
+        style={{
+          background: `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(255,255,255,0.3) 0%, transparent 50%)`,
+          borderRadius: 'inherit',
+        }}
+      />
     </div>
   );
 }

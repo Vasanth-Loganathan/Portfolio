@@ -1,44 +1,32 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
+import { useTheme } from 'next-themes';
 import { Moon, Sun } from 'lucide-react';
 
+// true on the client, false during server render — avoids a hydration
+// mismatch, since the saved theme is only known in the browser.
+const noopSubscribe = () => () => {};
+function useMounted() {
+  return useSyncExternalStore(noopSubscribe, () => true, () => false);
+}
+
 export default function ThemeToggle() {
-  const [isDark, setIsDark] = useState(true);
-  const [mounted, setMounted] = useState(false);
+  const { resolvedTheme, setTheme } = useTheme();
+  const mounted = useMounted();
 
-  useEffect(() => {
-    setMounted(true);
-    const savedTheme = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const dark = savedTheme ? savedTheme === 'dark' : prefersDark;
-    setIsDark(dark);
-    updateTheme(dark);
-  }, []);
+  // Same-size placeholder so the navbar doesn't shift once the icon appears
+  if (!mounted) return <span className="block w-[38px] h-[38px]" aria-hidden="true" />;
 
-  const updateTheme = (dark: boolean) => {
-    const html = document.documentElement;
-    if (dark) {
-      html.classList.add('dark');
-    } else {
-      html.classList.remove('dark');
-    }
-    localStorage.setItem('theme', dark ? 'dark' : 'light');
-  };
-
-  const toggleTheme = () => {
-    const newTheme = !isDark;
-    setIsDark(newTheme);
-    updateTheme(newTheme);
-  };
-
-  if (!mounted) return null;
+  const isDark = resolvedTheme !== 'light';
+  const label = `Switch to ${isDark ? 'light' : 'dark'} mode`;
 
   return (
     <button
-      onClick={toggleTheme}
+      onClick={() => setTheme(isDark ? 'light' : 'dark')}
       className="p-2 rounded-lg border border-border hover:bg-card transition-colors"
-      title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+      title={label}
+      aria-label={label}
     >
       {isDark ? (
         <Sun className="w-5 h-5 text-accent" />

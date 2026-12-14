@@ -1,10 +1,6 @@
-// SETUP REQUIRED:
-// 1. Go to resend.com → sign up free → get API key
-// 2. In Vercel dashboard → your project → Settings → Environment Variables
-// 3. Add: RESEND_API_KEY = your_key_here
-// 4. For local dev: create .env.local at project root with:
-//    RESEND_API_KEY=your_resend_api_key_here
-// 5. .env.local is already in .gitignore — never commit it
+// Contact form endpoint — sends the visitor's message to Vasanth via Resend.
+// Needs RESEND_API_KEY: set it in Vercel → Settings → Environment Variables,
+// and in .env.local for local dev (git-ignored).
 
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
@@ -110,10 +106,9 @@ export async function POST(req: NextRequest) {
 
   try {
     const { error: sendError } = await resend.emails.send({
-      // UPDATE THIS — after verifying your domain on Resend, change to:
-      // from: 'Portfolio Contact <contact@yourdomain.com>'
+      // Resend's shared test sender; switch to your own address once a
+      // domain is verified on Resend.
       from: 'Portfolio Contact <onboarding@resend.dev>',
-      // UPDATE THIS — replace with your actual email address
       to: 'vasanth11rvb2022@gmail.com',
       reply_to: email,
       subject: `New message from ${name.replace(/[\r\n]+/g, ' ')} — Portfolio Contact`,

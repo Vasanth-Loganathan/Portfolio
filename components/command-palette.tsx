@@ -19,6 +19,7 @@ import {
   ArrowRight,
   Twitter,
 } from 'lucide-react';
+import { useTheme } from 'next-themes';
 import { viewResume, downloadResume } from '@/lib/resume';
 
 /* ─── Types ─────────────────────────────────────────────────────────────── */
@@ -42,15 +43,12 @@ export default function CommandPalette() {
   const [isOpen, setIsOpen] = useState(false);
   const [search, setSearch] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const [isDark, setIsDark] = useState(true);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const selectedRef = useRef<HTMLButtonElement>(null);
 
-  /* Keep isDark in sync with the actual DOM */
-  useEffect(() => {
-    setIsDark(document.documentElement.classList.contains('dark'));
-  }, [isOpen]);
+  const { resolvedTheme, setTheme } = useTheme();
+  const isDark = resolvedTheme !== 'light';
 
   const open = useCallback(() => {
     setIsOpen(true);
@@ -127,10 +125,7 @@ export default function CommandPalette() {
       category: 'Actions',
       icon: isDark ? Sun : Moon,
       action: () => {
-        const html = document.documentElement;
-        const dark = html.classList.toggle('dark');
-        localStorage.setItem('theme', dark ? 'dark' : 'light');
-        setIsDark(dark);
+        setTheme(isDark ? 'light' : 'dark');
         close();
       },
     },
@@ -165,7 +160,7 @@ export default function CommandPalette() {
       description: 'vasanthloganathan5657@gmail.com',
       category: 'Social',
       icon: Mail,
-      action: () => { window.location.href = 'mailto:vasanthloganathan5657@gmail.com'; close(); },
+      action: () => { window.location.assign('mailto:vasanthloganathan5657@gmail.com'); close(); },
     },
   ];
 
@@ -191,7 +186,7 @@ export default function CommandPalette() {
   /* ─── Keyboard handler ───────────────────────────────────────────────── */
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') { e.preventDefault(); isOpen ? close() : open(); }
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') { e.preventDefault(); if (isOpen) close(); else open(); }
       if (!isOpen) return;
       if (e.key === 'Escape') { close(); return; }
       if (e.key === 'ArrowDown') { e.preventDefault(); setSelectedIndex((p) => (p + 1) % flat.length); }
@@ -206,9 +201,6 @@ export default function CommandPalette() {
   useEffect(() => {
     if (isOpen) setTimeout(() => inputRef.current?.focus(), 40);
   }, [isOpen]);
-
-  /* Reset selection when filter changes */
-  useEffect(() => { setSelectedIndex(0); }, [search]);
 
   /* Scroll selected item into view */
   useEffect(() => {
@@ -259,13 +251,16 @@ export default function CommandPalette() {
                   type="text"
                   placeholder="Search commands…"
                   value={search}
-                  onChange={(e) => setSearch(e.target.value)}
+                  onChange={(e) => {
+                    setSearch(e.target.value);
+                    setSelectedIndex(0); // reset selection when the filter changes
+                  }}
                   className="flex-1 bg-transparent outline-none text-sm text-foreground placeholder:text-muted-foreground/60"
                   aria-autocomplete="list"
                 />
                 {search && (
                   <button
-                    onClick={() => setSearch('')}
+                    onClick={() => { setSearch(''); setSelectedIndex(0); }}
                     className="p-1 rounded hover:bg-muted text-muted-foreground transition-colors"
                     aria-label="Clear search"
                   >

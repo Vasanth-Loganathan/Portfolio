@@ -1,6 +1,6 @@
 'use client';
 
-
+import Image from 'next/image';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import TerminalAbout from './terminal-about';
 
@@ -59,9 +59,12 @@ export default function About() {
               <div className="absolute inset-0 bg-gradient-to-br from-accent/30 to-accent/10 rounded-lg blur-2xl opacity-40"></div>
               <div className="relative w-72 h-96 bg-gradient-to-br from-card to-card/50 rounded-lg border border-accent/40 flex items-center justify-center overflow-hidden">
                 <div className="text-center">
-                  <img
+                  <Image
                     src="/photo.jpg"
                     alt="Vasanth Logu"
+                    width={288}
+                    height={384}
+                    sizes="288px"
                     className="relative w-72 h-96 object-cover rounded-lg border border-accent/40"
                   />
                 </div>

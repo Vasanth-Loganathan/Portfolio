@@ -1,7 +1,7 @@
 'use client';
 
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
-import { Wrench, BrainCircuit, BookOpen, Briefcase } from 'lucide-react';
+import { BookOpen, Briefcase } from 'lucide-react';
 
 /* ─── Keyframe styles (injected once) ───────────────────────────────────── */
 const styles = `

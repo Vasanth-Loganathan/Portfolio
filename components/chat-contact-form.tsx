@@ -86,7 +86,6 @@ export default function ChatContactForm() {
   const [isTyping, setIsTyping] = useState(false);
   const [isDone, setIsDone] = useState(false);
   const [isSending, setIsSending] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
 
@@ -153,7 +152,6 @@ export default function ChatContactForm() {
         if (!response.ok) throw new Error(data.error || 'Something went wrong');
 
         setIsSending(false);
-        setIsSuccess(true);
         await pushBot(
           "Perfect! I'll pass this along.\nSoon you get a reply email from Vasanth. \uD83D\uDE80",
           200
@@ -166,7 +164,6 @@ export default function ChatContactForm() {
         const msg = err instanceof Error ? err.message : 'Something went wrong';
         setError(msg);
         await pushBot(
-          // UPDATE THIS — replace email with your actual address
           `Hmm, something went wrong \u2014 ${msg}.\nWant to try again or email me directly at vasanthloganathan5657@gmail.com?`,
           200
         );
@@ -245,7 +242,6 @@ export default function ChatContactForm() {
     setInputValue('');
     setIsTyping(false);
     setIsDone(false);
-    setIsSuccess(false);
     setError(null);
     setIsSending(false);
     setFormData({ name: '', email: '', message: '' });
@@ -366,7 +362,6 @@ export default function ChatContactForm() {
               >
                 Try Again
               </button>
-              {/* UPDATE THIS — replace email with your actual address */}
               <a
                 href="mailto:vasanthloganathan5657@gmail.com"
                 className="flex-1 py-2.5 rounded-xl bg-accent/10 border border-accent/30 text-accent hover:bg-accent/20 transition-colors text-sm font-medium text-center"

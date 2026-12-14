@@ -1,16 +1,7 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-
-interface Project {
-  id: number;
-  title: string;
-  shortDesc: string;
-  longDesc: string;
-  tags: string[];
-  github: string;
-  live: string;
-}
+import { useMemo, useState } from 'react';
+import type { Project } from './project-modal';
 
 interface ProjectFilterProps {
   projects: Project[];
@@ -19,7 +10,6 @@ interface ProjectFilterProps {
 
 export default function ProjectFilter({ projects, children }: ProjectFilterProps) {
   const [activeFilter, setActiveFilter] = useState('All');
-  const [filtered, setFiltered] = useState(projects);
 
   // Define high-level categories instead of showing every single tag
   const tags = [
@@ -40,18 +30,12 @@ export default function ProjectFilter({ projects, children }: ProjectFilterProps
     'Terraform'
   ];
 
-  useEffect(() => {
-    if (activeFilter === 'All') {
-      setFiltered(projects);
-    } else {
-      setFiltered(
-        projects.filter((p) =>
-          p.tags.some((tag) =>
-            tag.toLowerCase().includes(activeFilter.toLowerCase())
-          )
-        )
-      );
-    }
+  const filtered = useMemo(() => {
+    if (activeFilter === 'All') return projects;
+    const needle = activeFilter.toLowerCase();
+    return projects.filter((p) =>
+      p.tags.some((tag) => tag.toLowerCase().includes(needle))
+    );
   }, [activeFilter, projects]);
 
   return (

@@ -4,12 +4,12 @@ import { Analytics } from '@vercel/analytics/next'
 import CustomCursor from '@/components/custom-cursor'
 import ScrollProgress from '@/components/scroll-progress'
 import ScrollRestorer from '@/components/scroll-restorer'
+import DoodleBackground from '@/components/doodle-background'
+import { ThemeProvider } from '@/components/theme-provider'
 import './globals.css'
 
-import DoodleBackground from '@/components/doodle-background'
-
-const _geist = Geist({ subsets: ['latin'] });
-const _geistMono = Geist_Mono({ subsets: ['latin'] });
+const geistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
+const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
 
 export const metadata: Metadata = {
   title: "Vasanth's Portfolio",
@@ -25,23 +25,30 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="bg-background dark">
+    // suppressHydrationWarning: next-themes sets the theme class on <html>
+    // before React hydrates, so the server and client class lists differ.
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} bg-background`}
+      suppressHydrationWarning
+    >
       <body className="font-sans antialiased bg-background text-foreground">
+        {/* Saved choice ('theme' in localStorage) wins, else the OS setting */}
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          {/* Subtle background doodles — z:0 */}
+          <DoodleBackground />
 
-        {/* Subtle background doodles — z:0 */}
-        <DoodleBackground />
+          {/* Crosshair cursor — z:9999 */}
+          <CustomCursor />
 
-        {/* Crosshair cursor — z:9999 */}
-        <CustomCursor />
-
-        {/* All page content */}
-        <div className="relative" style={{ zIndex: 3 }}>
-          <ScrollRestorer />
-          <ScrollProgress />
-          {children}
-          {process.env.NODE_ENV === 'production' && <Analytics />}
-        </div>
-
+          {/* All page content */}
+          <div className="relative" style={{ zIndex: 3 }}>
+            <ScrollRestorer />
+            <ScrollProgress />
+            {children}
+            {process.env.NODE_ENV === 'production' && <Analytics />}
+          </div>
+        </ThemeProvider>
       </body>
     </html>
   )

@@ -2,26 +2,27 @@
 
 import { useEffect, useState } from 'react';
 
+const lines = [
+  '$ whoami',
+  '→ Vasanth Logu — Full Stack Developer & ML Engineer',
+  '$ cat skills.txt',
+  '→ Java, Python, React, Node.js, PHP, MySQL, PostgreSQL, MongoDB, AWS, Spring Boot, Machine Learning',
+  '$ cat status.txt',
+  '→ Open to new opportunities & freelance projects',
+  '$ echo "Let\'s build something amazing"',
+  '→ Let\'s build something amazing',
+];
+
 export default function TerminalAbout() {
   const [displayedLines, setDisplayedLines] = useState<string[]>([]);
   const [cursorVisible, setCursorVisible] = useState(true);
 
-  const lines = [
-    '$ whoami',
-    '→ Vasanth Logu — Full Stack Developer & ML Engineer',
-    '$ cat skills.txt',
-    '→ Java, Python, React, Node.js, PHP, MySQL, PostgreSQL, MongoDB, AWS, Spring Boot, Machine Learning',
-    '$ cat status.txt',
-    '→ Open to new opportunities & freelance projects',
-    '$ echo "Let\'s build something amazing"',
-    '→ Let\'s build something amazing',
-  ];
 
   useEffect(() => {
     let lineIndex = 0;
     let charIndex = 0;
     let displayedContent: string[] = [];
-    let timeoutId: NodeJS.Timeout;
+    let timeoutId: ReturnType<typeof setTimeout>;
 
     const typeNextChar = () => {
       if (lineIndex >= lines.length) return;
@@ -83,7 +84,7 @@ export default function TerminalAbout() {
             {line}
           </div>
         ))}
-        {displayedLines.length < 8 && (
+        {displayedLines.length < lines.length && (
           <div className="text-accent">
             {displayedLines.length === 0 ? '$' : ''}
             {cursorVisible ? ' |' : '  '}

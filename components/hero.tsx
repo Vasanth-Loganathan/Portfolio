@@ -7,15 +7,15 @@ import TextScramble from './text-scramble';
 import LiveStatusBadge from './live-status-badge';
 import { viewResume, downloadResume } from '@/lib/resume';
 
+const roles = [
+  'IT Undergraduate',
+  'Full Stack Developer',
+  'Machine Learning Engineer',
+];
+
 export default function Hero() {
   const [displayText, setDisplayText] = useState('');
   const [roleIndex, setRoleIndex] = useState(0);
-
-  const roles = [
-    'IT Undergraduate',
-    'Full Stack Developer',
-    'Machine Learning Engineer',
-  ];
 
   useEffect(() => {
     const currentRole = roles[roleIndex];

@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { Button } from './ui/button';
 import CommandPalette from './command-palette';
 import ThemeToggle from './theme-toggle';
 
