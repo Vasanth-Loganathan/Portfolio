@@ -48,6 +48,9 @@ export default function CommandPalette() {
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const selectedRef = useRef<HTMLButtonElement>(null);
+  // Only keyboard moves should scroll the list; hover-driven selection must
+  // not, or it fights the mouse wheel.
+  const scrollToSelected = useRef(false);
 
   const { resolvedTheme, setTheme } = useTheme();
   const isDark = resolvedTheme !== 'light';
@@ -207,8 +210,8 @@ export default function CommandPalette() {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') { e.preventDefault(); if (isOpen) close(); else open(); }
       if (!isOpen) return;
       if (e.key === 'Escape') { close(); return; }
-      if (e.key === 'ArrowDown') { e.preventDefault(); setSelectedIndex((p) => (p + 1) % flat.length); }
-      if (e.key === 'ArrowUp')   { e.preventDefault(); setSelectedIndex((p) => (p - 1 + flat.length) % flat.length); }
+      if (e.key === 'ArrowDown') { e.preventDefault(); scrollToSelected.current = true; setSelectedIndex((p) => (p + 1) % flat.length); }
+      if (e.key === 'ArrowUp')   { e.preventDefault(); scrollToSelected.current = true; setSelectedIndex((p) => (p - 1 + flat.length) % flat.length); }
       if (e.key === 'Enter')     { e.preventDefault(); flat[selectedIndex]?.action(); }
     };
     window.addEventListener('keydown', onKey);
@@ -220,10 +223,27 @@ export default function CommandPalette() {
     if (isOpen) setTimeout(() => inputRef.current?.focus(), 40);
   }, [isOpen]);
 
-  /* Scroll selected item into view */
+  /* Keep the keyboard selection in view (mouse hover never scrolls) */
   useEffect(() => {
+    if (!scrollToSelected.current) return;
+    scrollToSelected.current = false;
     selectedRef.current?.scrollIntoView({ block: 'nearest' });
   }, [selectedIndex]);
+
+  /* Lock page scroll while open, so the wheel only moves the list. The
+     scrollbar's width is padded back in to stop the page shifting sideways. */
+  useEffect(() => {
+    if (!isOpen) return;
+    const root = document.documentElement;
+    const gap = window.innerWidth - root.clientWidth;
+    const prev = { overflow: root.style.overflow, paddingRight: root.style.paddingRight };
+    root.style.overflow = 'hidden';
+    if (gap > 0) root.style.paddingRight = `${gap}px`;
+    return () => {
+      root.style.overflow = prev.overflow;
+      root.style.paddingRight = prev.paddingRight;
+    };
+  }, [isOpen]);
 
   /* ─── Render ─────────────────────────────────────────────────────────── */
   return (
@@ -302,7 +322,7 @@ export default function CommandPalette() {
               </div>
 
               {/* ── Results ── */}
-              <div ref={listRef} className="overflow-y-auto flex-1 py-2" role="listbox">
+              <div ref={listRef} className="overflow-y-auto overscroll-contain flex-1 py-2" role="listbox">
                 {flat.length === 0 ? (
                   <div className="px-4 py-10 text-center text-muted-foreground text-sm">
                     No results for &ldquo;<span className="text-foreground">{search}</span>&rdquo;
@@ -327,7 +347,7 @@ export default function CommandPalette() {
                             role="option"
                             aria-selected={isSelected}
                             onClick={action.action}
-                            onMouseEnter={() => setSelectedIndex(globalIdx)}
+                            onMouseMove={() => { if (globalIdx !== selectedIndex) setSelectedIndex(globalIdx); }}
                             className={`w-full flex items-center gap-3 px-4 py-2.5 text-left transition-colors duration-100 ${
                               isSelected
                                 ? 'bg-accent/10 text-foreground'
